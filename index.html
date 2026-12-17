@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejala — Kanban doskasi</title>
+  <meta name="description" content="Vazifalarni Kanban usulida boshqarish uchun oddiy veb-ilova">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">R</span> Rejala <small>Kanban doskasi</small></div>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="exportBtn" title="Doskani faylga saqlash">Eksport</button>
+      <label class="btn btn-ghost" title="Fayldan yuklash">Import<input type="file" id="importInput" accept="application/json" hidden></label>
+      <button class="btn btn-primary" id="addBtn">+ Yangi vazifa</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="progress-card">
+      <div class="progress-head">
+        <span>Umumiy progress</span>
+        <strong id="progressText">0%</strong>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="muted" id="pointsText">0 / 0 story point bajarildi</p>
+    </div>
+    <div class="stat"><b id="statTotal">0</b><span>Jami vazifa</span></div>
+    <div class="stat"><b id="statOverdue">0</b><span>Muddati o'tgan</span></div>
+    <div class="stat"><b id="statHigh">0</b><span>Yuqori muhim</span></div>
+  </section>
+
+  <section class="toolbar">
+    <input type="search" id="search" placeholder="Qidirish: vazifa nomi yoki ijrochi..." aria-label="Qidirish">
+    <div class="segmented" id="priorityFilter" role="group" aria-label="Muhimlik bo'yicha filtr">
+      <button data-p="" aria-pressed="true">Hammasi</button>
+      <button data-p="high">Yuqori</button>
+      <button data-p="medium">O'rta</button>
+      <button data-p="low">Past</button>
+    </div>
+  </section>
+
+  <main class="board" id="board"></main>
+
+  <p class="hint muted">Kartochkani sichqoncha bilan boshqa ustunga suring yoki ← → tugmalaridan foydalaning. Ma'lumotlar brauzerda saqlanadi.</p>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm" class="task-form">
+      <h2 id="dialogTitle">Yangi vazifa</h2>
+      <label>Vazifa nomi <input name="title" required maxlength="100" placeholder="Masalan: Login sahifasini yasash"></label>
+      <label>Tavsif <textarea name="description" rows="3" maxlength="500"></textarea></label>
+      <div class="row">
+        <label>Ijrochi <input name="assignee" maxlength="40" placeholder="Ism"></label>
+        <label>Muddat <input name="deadline" type="date"></label>
+      </div>
+      <div class="row">
+        <label>Muhimlik
+          <select name="priority">
+            <option value="high">Yuqori</option>
+            <option value="medium" selected>O'rta</option>
+            <option value="low">Past</option>
+          </select>
+        </label>
+        <label>Story point
+          <select name="points">
+            <option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option><option>13</option>
+          </select>
+        </label>
+      </div>
+      <label>Ustun
+        <select name="column" id="columnSelect"></select>
+      </label>
+      <p class="form-error" id="formError" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger" id="deleteBtn" hidden>O'chirish</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="cancelBtn">Bekor qilish</button>
+        <button type="submit" class="btn btn-primary" value="save">Saqlash</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

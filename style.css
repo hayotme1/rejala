@@ -1,0 +1,167 @@
+/* ===== Rejala — uslublar ===== */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --column: #eaeef6;
+  --text: #172033;
+  --muted: #667085;
+  --border: #dde3ee;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --high: #e11d48;
+  --high-soft: #ffe4ea;
+  --medium: #d97706;
+  --medium-soft: #fff1d6;
+  --low: #0891b2;
+  --low-soft: #dcf5fb;
+  --done: #16a34a;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 2px 8px rgba(16, 24, 40, .06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1220; --surface: #182033; --column: #121a2b; --text: #e6e9f2; --muted: #98a2b8;
+    --border: #283149; --primary: #818cf8; --primary-hover: #a5b4fc;
+    --high-soft: #3b1724; --medium-soft: #3a2a10; --low-soft: #0f3340;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  padding: 0 24px 24px;
+}
+.muted { color: var(--muted); }
+
+/* ----- yuqori panel ----- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+.brand small { font-weight: 500; font-size: 13px; color: var(--muted); }
+.logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+  border: 1px solid transparent; border-radius: 10px; padding: 9px 16px; font: inherit; font-weight: 600;
+  cursor: pointer; transition: background .15s, transform .1s; display: inline-flex; align-items: center;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--primary); }
+.btn-danger { background: transparent; color: var(--high); border-color: var(--high); }
+
+/* ----- statistika ----- */
+.summary { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.progress-card, .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.progress-head { display: flex; justify-content: space-between; font-weight: 600; }
+.progress { height: 10px; background: var(--column); border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+.progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--done)); border-radius: 99px; transition: width .5s ease; }
+.progress-card p { margin: 0; font-size: 13px; }
+.stat { display: flex; flex-direction: column; justify-content: center; }
+.stat b { font-size: 26px; line-height: 1.1; }
+.stat span { color: var(--muted); font-size: 13px; }
+
+/* ----- qidiruv va filtr ----- */
+.toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.toolbar input {
+  flex: 1 1 260px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text); font: inherit;
+}
+.toolbar input:focus, .task-form :is(input, select, textarea):focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.segmented { display: flex; background: var(--column); padding: 4px; border-radius: 10px; }
+.segmented button { border: 0; background: none; padding: 6px 14px; border-radius: 8px; font: inherit; color: var(--muted); cursor: pointer; }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
+
+/* ----- doska ----- */
+.board { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 14px; align-items: start; overflow-x: auto; padding-bottom: 6px; }
+.column { background: var(--column); border-radius: var(--radius); padding: 12px; min-height: 200px; border: 2px solid transparent; transition: border-color .2s; }
+.column.over-limit { border-color: var(--high); }
+.column-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.column-head h2 { font-size: 15px; margin: 0; text-transform: uppercase; letter-spacing: .04em; }
+.count { background: var(--surface); border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+.over-limit .count { background: var(--high); color: #fff; }
+.wip-warning { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: var(--high-soft); color: var(--high); font-size: 13px; font-weight: 600; }
+.cards { display: flex; flex-direction: column; gap: 10px; min-height: 120px; border-radius: 10px; transition: background .15s; }
+.cards.drop-target { background: color-mix(in srgb, var(--primary) 12%, transparent); outline: 2px dashed var(--primary); outline-offset: 4px; }
+.empty { color: var(--muted); text-align: center; font-size: 13px; margin: 30px 0; }
+
+/* ----- kartochka ----- */
+.card {
+  background: var(--surface); border-radius: 10px; padding: 12px; box-shadow: var(--shadow); cursor: grab;
+  border-left: 4px solid var(--border); animation: pop .25s ease both;
+  transition: transform .15s, box-shadow .15s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16, 24, 40, .12); }
+.card:focus-visible { outline: 2px solid var(--primary); }
+.card.dragging { opacity: .4; transform: rotate(2deg); }
+.prio-high { border-left-color: var(--high); }
+.prio-medium { border-left-color: var(--medium); }
+.prio-low { border-left-color: var(--low); }
+[data-column="done"] .card { opacity: .75; }
+[data-column="done"] .card h3 { text-decoration: line-through; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .03em; }
+.badge-high { background: var(--high-soft); color: var(--high); }
+.badge-medium { background: var(--medium-soft); color: var(--medium); }
+.badge-low { background: var(--low-soft); color: var(--low); }
+.points { font-size: 12px; font-weight: 700; color: var(--muted); }
+.card h3 { font-size: 15px; margin: 8px 0 4px; }
+.desc { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.card-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 700; }
+.overdue .deadline { color: var(--high); font-weight: 700; }
+.move { margin-left: auto; display: flex; gap: 4px; }
+.icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 6px; width: 26px; height: 24px; cursor: pointer; font: inherit; line-height: 1; }
+.icon-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+.hint { font-size: 13px; text-align: center; margin-top: 18px; }
+
+/* ----- oyna (dialog) ----- */
+dialog { border: 0; border-radius: 16px; padding: 0; width: min(480px, calc(100vw - 32px)); background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+dialog::backdrop { background: rgba(15, 20, 35, .5); backdrop-filter: blur(2px); }
+dialog[open] { animation: pop .2s ease; }
+.task-form { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.task-form h2 { margin: 0 0 4px; font-size: 20px; }
+.task-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.task-form :is(input, select, textarea) {
+  font: inherit; font-weight: 400; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text);
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-error { margin: 0; color: var(--high); font-size: 13px; font-weight: 600; }
+.dialog-actions { display: flex; gap: 8px; margin-top: 6px; }
+.spacer { flex: 1; }
+
+/* ----- bildirishnoma ----- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.toast.show { animation: toast 2.4s ease both; }
+@keyframes toast {
+  0% { opacity: 0; transform: translate(-50%, 12px); }
+  10%, 85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+
+/* ----- telefon ----- */
+@media (max-width: 760px) {
+  body { padding: 0 14px 18px; }
+  .summary { grid-template-columns: 1fr 1fr 1fr; }
+  .progress-card { grid-column: 1 / -1; }
+  .board { grid-template-columns: repeat(4, 82vw); scroll-snap-type: x mandatory; }
+  .column { scroll-snap-align: start; }
+  .row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
